@@ -6,6 +6,7 @@
 # @param configs
 #  Hash of configuration variables to set.
 #  Defaults to {}
+#  Remark: hiera hash merged
 # @param owner
 #  configfile owner
 # @param group

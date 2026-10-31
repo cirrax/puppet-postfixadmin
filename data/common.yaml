@@ -1,2 +1,8 @@
---- {}
+---
 # postfixadmin module: common.yaml
+
+# some different merge behaviours
+lookup_options:
+  postfixadmin::config::configs:
+    merge: 'hash'
+
