@@ -50,13 +50,13 @@ class postfixadmin::db (
       group   => 'www-data',
       mode    => '0640',
       content => epp('postfixadmin/dbconfig.inc.epp', {
-          'dbpass'   => $dbpass,
-          'dbtype'   => $dbtype,
-          'dbname'   => $dbname,
-          'dbuser'   => $dbuser,
-          'host'     => pick($host_config, $host),
-          'basepath' => $basepath,
-          'dbport'   => $dbport,
+        'dbpass'   => $dbpass,
+        'dbtype'   => $dbtype,
+        'dbname'   => $dbname,
+        'dbuser'   => $dbuser,
+        'host'     => pick($host_config, $host),
+        'basepath' => $basepath,
+        'dbport'   => $dbport,
       }),
     }
   }
