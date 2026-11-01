@@ -32,15 +32,15 @@
 #  query installation (defaults to ['postfix'])
 #
 class postfixadmin (
-  Boolean $ensure_database        = false,
-  Boolean $ensure_vhost           = false,
-  Boolean $ensure_postfix_queries = false,
-  Boolean $ensure_dovecot_queries = false,
-  Hash    $admins                 = {},
-  Hash    $domains                = {},
-  Hash    $aliasdomains           = {},
-  Array   $dovecot_classes        = ['dovecot'],
-  Array   $postfix_classes        = ['postfix'],
+  Boolean          $ensure_database        = false,
+  Boolean          $ensure_vhost           = false,
+  Boolean          $ensure_postfix_queries = false,
+  Boolean          $ensure_dovecot_queries = false,
+  Hash             $admins                 = {},
+  Hash             $domains                = {},
+  Hash             $aliasdomains           = {},
+  Array[String[1]] $dovecot_classes        = ['dovecot'],
+  Array[String[1]] $postfix_classes        = ['postfix'],
 ) {
   Class['postfixadmin::install'] -> Class['postfixadmin::config']
   -> Postfixadmin::Cli::Create_admin <| |>

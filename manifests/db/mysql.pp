@@ -16,10 +16,10 @@
 #   charset for the database
 #
 class postfixadmin::db::mysql (
-  String              $dbname  = $postfixadmin::db::dbname,
-  String              $dbuser  = $postfixadmin::db::dbuser,
-  String              $dbpass  = $postfixadmin::db::dbpass,
-  String              $host    = $postfixadmin::db::host,
+  String[1]           $dbname  = $postfixadmin::db::dbname,
+  String[1]           $dbuser  = $postfixadmin::db::dbuser,
+  String[1]           $dbpass  = $postfixadmin::db::dbpass,
+  String[1]           $host    = $postfixadmin::db::host,
   Optional[String[1]] $collate = undef,
   Optional[String[1]] $charset = undef,
 ) inherits postfixadmin::db {

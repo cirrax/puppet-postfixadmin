@@ -31,14 +31,14 @@
 #  the database.
 #
 class postfixadmin::db (
-  String                         $dbpass       = 'CHANGEME',
-  String                         $dbtype       = 'mysql',
-  String                         $dbname       = 'postfixadmin',
-  String                         $dbuser       = 'postfixadmin',
-  String                         $host         = 'localhost',
-  Optional[String]               $host_config  = undef,
+  String[8]                      $dbpass       = 'CHANGEME',
+  String[1]                      $dbtype       = 'mysql',
+  String[1]                      $dbname       = 'postfixadmin',
+  String[1]                      $dbuser       = 'postfixadmin',
+  String[1]                      $host         = 'localhost',
+  Optional[String[1]]            $host_config  = undef,
   Optional[String[1]]            $basepath     = undef,
-  String                         $dbport       = '3306',
+  String[1]                      $dbport       = '3306',
   Optional[Stdlib::Absolutepath] $dbconfig_inc = undef,
   Boolean                        $create_db    = true,
 ) {

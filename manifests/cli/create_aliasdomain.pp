@@ -12,9 +12,9 @@
 #  before using this define.
 #
 define postfixadmin::cli::create_aliasdomain (
-  String  $target_domain,
-  String  $domain        = $title,
-  Boolean $create_domain = true,
+  String[1] $target_domain,
+  String[1] $domain        = $title,
+  Boolean   $create_domain = true,
 ) {
   include postfixadmin::cli::params
   $cmd = $postfixadmin::cli::params::cmd

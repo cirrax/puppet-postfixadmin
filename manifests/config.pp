@@ -15,11 +15,11 @@
 #  configfile mode
 #
 class postfixadmin::config (
-  String $config_file = '/etc/postfixadmin/config.local.php',
-  Hash   $configs     = {},
-  String $owner       = 'root',
-  String $group       = 'www-data',
-  String $mode        = '0640',
+  Stdlib::Absolutepath  $config_file = '/etc/postfixadmin/config.local.php',
+  Postfixadmin::Configs $configs                   = {},
+  String[1]             $owner                     = 'root',
+  String[1]             $group                     = 'www-data',
+  String[1]             $mode                      = '0640',
 ) {
   file { $config_file:
     owner   => $owner,

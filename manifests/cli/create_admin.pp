@@ -15,7 +15,7 @@
 #  if true, a mail to $admin is sent with password and url
 #
 define postfixadmin::cli::create_admin (
-  String              $admin      = $title,
+  String[1]           $admin      = $title,
   Optional[String[1]] $password   = undef,
   Boolean             $superadmin = false,
   Boolean             $send_mail  = false,
