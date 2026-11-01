@@ -309,13 +309,13 @@ Default value: `undef`
 
 ##### <a name="-postfixadmin--db--dbconfig_inc"></a>`dbconfig_inc`
 
-Data type: `String`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 where to write the db config.
-defaults to '/etc/postfixadmin/dbconfig.inc.php'
-if you do not want to write, set it to ''
+defaults to '/etc/postfixadmin/dbconfig.inc.php' set in hiera.
+if you do not want to write, set it to undef (~)
 
-Default value: `'/etc/postfixadmin/dbconfig.inc.php'`
+Default value: `undef`
 
 ##### <a name="-postfixadmin--db--create_db"></a>`create_db`
 

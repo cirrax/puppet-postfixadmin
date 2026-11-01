@@ -24,23 +24,23 @@
 #  defaults to same as host.
 # @param dbconfig_inc
 #  where to write the db config.
-#  defaults to '/etc/postfixadmin/dbconfig.inc.php'
-#  if you do not want to write, set it to ''
+#  defaults to '/etc/postfixadmin/dbconfig.inc.php' set in hiera.
+#  if you do not want to write, set it to undef (~)
 # @param create_db
 #  set this to false if you do not like to create
 #  the database.
 #
 class postfixadmin::db (
-  String              $dbpass       = 'CHANGEME',
-  String              $dbtype       = 'mysql',
-  String              $dbname       = 'postfixadmin',
-  String              $dbuser       = 'postfixadmin',
-  String              $host         = 'localhost',
-  Optional[String]    $host_config  = undef,
-  Optional[String[1]] $basepath     = undef,
-  String              $dbport       = '3306',
-  String              $dbconfig_inc = '/etc/postfixadmin/dbconfig.inc.php',
-  Boolean             $create_db    = true,
+  String                         $dbpass       = 'CHANGEME',
+  String                         $dbtype       = 'mysql',
+  String                         $dbname       = 'postfixadmin',
+  String                         $dbuser       = 'postfixadmin',
+  String                         $host         = 'localhost',
+  Optional[String]               $host_config  = undef,
+  Optional[String[1]]            $basepath     = undef,
+  String                         $dbport       = '3306',
+  Optional[Stdlib::Absolutepath] $dbconfig_inc = undef,
+  Boolean                        $create_db    = true,
 ) {
   if $create_db {
     case $dbtype {
@@ -50,7 +50,7 @@ class postfixadmin::db (
     }
   }
 
-  if $dbconfig_inc != '' {
+  if $dbconfig_inc {
     file { $dbconfig_inc:
       owner   => 'root',
       group   => 'www-data',
