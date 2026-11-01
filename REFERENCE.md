@@ -191,6 +191,7 @@ Data type: `Hash`
 
 Hash of configuration variables to set.
 Defaults to {}
+Remark: hiera hash merged
 
 Default value: `{}`
 
@@ -235,6 +236,7 @@ The following parameters are available in the `postfixadmin::db` class:
 * [`host`](#-postfixadmin--db--host)
 * [`host_config`](#-postfixadmin--db--host_config)
 * [`dbconfig_inc`](#-postfixadmin--db--dbconfig_inc)
+* [`create_db`](#-postfixadmin--db--create_db)
 
 ##### <a name="-postfixadmin--db--dbpass"></a>`dbpass`
 
@@ -314,6 +316,15 @@ defaults to '/etc/postfixadmin/dbconfig.inc.php'
 if you do not want to write, set it to ''
 
 Default value: `'/etc/postfixadmin/dbconfig.inc.php'`
+
+##### <a name="-postfixadmin--db--create_db"></a>`create_db`
+
+Data type: `Boolean`
+
+set this to false if you do not like to create
+the database.
+
+Default value: `true`
 
 ### <a name="postfixadmin--db--mysql"></a>`postfixadmin::db::mysql`
 

@@ -26,6 +26,9 @@
 #  where to write the db config.
 #  defaults to '/etc/postfixadmin/dbconfig.inc.php'
 #  if you do not want to write, set it to ''
+# @param create_db
+#  set this to false if you do not like to create
+#  the database.
 #
 class postfixadmin::db (
   String              $dbpass       = 'CHANGEME',
@@ -37,11 +40,14 @@ class postfixadmin::db (
   Optional[String[1]] $basepath     = undef,
   String              $dbport       = '3306',
   String              $dbconfig_inc = '/etc/postfixadmin/dbconfig.inc.php',
+  Boolean             $create_db    = true,
 ) {
-  case $dbtype {
-    'mysql': { include postfixadmin::db::mysql }
-    'mysqli': { include postfixadmin::db::mysql }
-    default: { fail("Database '${dbtype}' is not supported") }
+  if $create_db {
+    case $dbtype {
+      'mysql': { include postfixadmin::db::mysql }
+      'mysqli': { include postfixadmin::db::mysql }
+      default: { fail("Database '${dbtype}' is not supported") }
+    }
   }
 
   if $dbconfig_inc != '' {
