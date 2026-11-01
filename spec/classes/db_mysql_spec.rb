@@ -9,7 +9,7 @@ describe 'postfixadmin::db::mysql' do
     { dbname: 'postfixadmin',
       dbuser: 'postfixadmin',
       dbpass: 'CHANGEME',
-      host: 'localhost' }
+      host: 'localhost', }
   end
 
   shared_examples 'postfixadmin::db::mysql shared examples' do
@@ -40,7 +40,7 @@ describe 'postfixadmin::db::mysql' do
             dbname: 'mydb',
             dbuser: 'myuser',
             dbpass: 'secret-password',
-            host: 'myhost'
+            host: 'myhost',
           )
         end
 

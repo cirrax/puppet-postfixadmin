@@ -5,7 +5,7 @@ require 'spec_helper'
 describe 'postfixadmin::cli::create_admin' do
   let :default_params do
     { admin: 'mytitle',
-      superadmin: false }
+      superadmin: false, }
   end
 
   shared_examples 'postfixadmin::cli::create_admin shared examples' do
@@ -45,7 +45,7 @@ describe 'postfixadmin::cli::create_admin' do
         let :params do
           default_params.merge(
             admin: 'someotheradmin',
-            password: 'secret'
+            password: 'secret',
           )
         end
 
@@ -62,7 +62,7 @@ describe 'postfixadmin::cli::create_admin' do
         let(:title) { 'mytitle' }
         let :params do
           default_params.merge(
-            superadmin: true
+            superadmin: true,
           )
         end
 
