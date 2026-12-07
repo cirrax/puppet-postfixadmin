@@ -14,16 +14,16 @@
 # @param redirect_to_ssl
 # 
 class postfixadmin::vhost::apache (
-  String  $servername      = $postfixadmin::vhost::servername,
-  Array   $serveraliases   = $postfixadmin::vhost::serveraliases,
-  String  $docroot         = $postfixadmin::vhost::docroot,
-  Hash    $apache_vhost    = {},
-  Boolean $ssl             = $postfixadmin::vhost::ssl,
-  Optional[Stdlib::Absolutepath]  $ssl_cert        = $postfixadmin::vhost::ssl_cert,
-  Optional[Stdlib::Absolutepath]  $ssl_key         = $postfixadmin::vhost::ssl_key,
+  String[1]                      $servername      = $postfixadmin::vhost::servername,
+  Array[String[1]]               $serveraliases   = $postfixadmin::vhost::serveraliases,
+  Stdlib::Absolutepath           $docroot         = $postfixadmin::vhost::docroot,
+  Hash                           $apache_vhost    = {},
+  Boolean                        $ssl             = $postfixadmin::vhost::ssl,
+  Optional[Stdlib::Absolutepath] $ssl_cert        = $postfixadmin::vhost::ssl_cert,
+  Optional[Stdlib::Absolutepath] $ssl_key         = $postfixadmin::vhost::ssl_key,
   Optional[Stdlib::Absolutepath] $ssl_chain       = $postfixadmin::vhost::ssl_chain,
-  Integer  $port            = $postfixadmin::vhost::port,
-  Boolean $redirect_to_ssl = $postfixadmin::vhost::redirect_to_ssl,
+  Integer                        $port            = $postfixadmin::vhost::port,
+  Boolean                        $redirect_to_ssl = $postfixadmin::vhost::redirect_to_ssl,
 ) inherits postfixadmin::vhost {
   include apache
   include apache::mod::php

@@ -13,7 +13,7 @@ describe 'postfixadmin' do
       admins: {},
       domains: {},
       dovecot_classes: [],
-      postfix_classes: [] }
+      postfix_classes: [], }
   end
 
   shared_examples 'postfixadmin shared examples' do

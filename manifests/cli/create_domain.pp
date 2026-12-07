@@ -22,13 +22,13 @@
 #  If true (default) set the default aliases
 #
 define postfixadmin::cli::create_domain (
-  String  $domain          = $title,
-  String  $description     = $title,
-  Integer $aliases         = -1,
-  Integer $mailboxes       = -1,
-  Integer $quota           = -1,
-  Integer $maxquota        = -1,
-  Boolean $default_aliases = true,
+  String[1] $domain          = $title,
+  String[1] $description     = $title,
+  Integer   $aliases         = -1,
+  Integer   $mailboxes       = -1,
+  Integer   $quota           = -1,
+  Integer   $maxquota        = -1,
+  Boolean   $default_aliases = true,
 ) {
   include postfixadmin::cli::params
   $cmd = $postfixadmin::cli::params::cmd

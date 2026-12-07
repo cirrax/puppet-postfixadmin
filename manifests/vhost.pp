@@ -44,17 +44,17 @@
 #  }
 #
 class postfixadmin::vhost (
-  String  $vhosttype        = 'apache',
-  String  $servername       = $facts['networking']['fqdn'],
-  Array   $serveraliases    = [],
-  String  $docroot          = '/usr/share/postfixadmin',
-  Boolean $ssl              = false,
-  Optional[Stdlib::Absolutepath]  $ssl_cert         = undef,
-  Optional[Stdlib::Absolutepath]  $ssl_key          = undef,
-  Optional[Stdlib::Absolutepath]  $ssl_chain        = undef,
-  Integer  $port             = 443,
-  Boolean $redirect_to_ssl  = true,
-  Hash    $create_resources = {},
+  Enum['apache']                 $vhosttype        = 'apache',
+  String[1]                      $servername       = $facts['networking']['fqdn'],
+  Array[String[1]]               $serveraliases    = [],
+  Stdlib::Absolutepath           $docroot          = '/usr/share/postfixadmin',
+  Boolean                        $ssl              = false,
+  Optional[Stdlib::Absolutepath] $ssl_cert         = undef,
+  Optional[Stdlib::Absolutepath] $ssl_key          = undef,
+  Optional[Stdlib::Absolutepath] $ssl_chain        = undef,
+  Integer                        $port             = 443,
+  Boolean                        $redirect_to_ssl  = true,
+  Hash                           $create_resources = {},
 ) {
   case $vhosttype {
     'apache': { include postfixadmin::vhost::apache }

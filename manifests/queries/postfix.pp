@@ -29,15 +29,15 @@
 #  this to work !
 #
 class postfixadmin::queries::postfix (
-  String  $dbpass                  = 'CHANGEME',
-  String  $dbuser                  = 'postfixadmin',
-  String  $dbname                  = 'postfixadmin',
-  Array   $hosts                   = ['localhost'],
-  String  $dir                     = '/etc/postfix/postfixadmin',
-  String  $owner                   = 'root',
-  String  $group                   = 'postfix',
-  String  $mode                    = '0640',
-  Boolean $allow_account_as_sender = false,
+  String[8]            $dbpass                  = 'CHANGEME',
+  String[1]            $dbuser                  = 'postfixadmin',
+  String[1]            $dbname                  = 'postfixadmin',
+  Array[String[1]]     $hosts                   = ['localhost'],
+  Stdlib::Absolutepath $dir                     = '/etc/postfix/postfixadmin',
+  String[1]            $owner                   = 'root',
+  String[1]            $group                   = 'postfix',
+  String[1]            $mode                    = '0640',
+  Boolean              $allow_account_as_sender = false,
 ) {
   file { $dir:
     ensure => 'directory',

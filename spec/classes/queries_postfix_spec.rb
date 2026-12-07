@@ -11,7 +11,7 @@ describe 'postfixadmin::queries::postfix' do
       dir: '/etc/dovecot/postfixadmin',
       owner: 'root',
       group: 'root',
-      mode: '0640' }
+      mode: '0640', }
   end
 
   shared_examples 'postfixadmin::queries::postfix shared examples' do
@@ -163,7 +163,7 @@ describe 'postfixadmin::queries::postfix' do
             dir: '/tmp',
             owner: 'someone',
             group: 'somegroup',
-            mode: '4242'
+            mode: '4242',
           )
         end
 
@@ -176,7 +176,7 @@ describe 'postfixadmin::queries::postfix' do
             dbname: 'mydb',
             dbuser: 'myuser',
             dbpass: 'secret-password',
-            hosts: ['myhost']
+            hosts: ['myhost'],
           )
         end
 

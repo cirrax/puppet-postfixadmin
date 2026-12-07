@@ -8,7 +8,7 @@ describe 'postfixadmin::config' do
       configs: {},
       owner: 'root',
       group: 'www-data',
-      mode: '0640' }
+      mode: '0640', }
   end
 
   shared_examples 'postfixadmin::config shared examples' do
@@ -40,7 +40,7 @@ describe 'postfixadmin::config' do
             config_file: '/tmp/test',
             owner: 'someone',
             group: 'somegroup',
-            mode: '4242'
+            mode: '4242',
           )
         end
 

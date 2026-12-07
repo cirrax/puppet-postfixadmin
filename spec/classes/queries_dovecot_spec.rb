@@ -14,7 +14,7 @@ describe 'postfixadmin::queries::dovecot' do
       group: 'root',
       mode: '0640',
       default_password_scheme: 'MD5-CRYPT',
-      quota: true }
+      quota: true, }
   end
 
   shared_examples 'postfixadmin::queries::dovecot shared examples' do
@@ -77,7 +77,7 @@ describe 'postfixadmin::queries::dovecot' do
             dir: '/tmp',
             owner: 'someone',
             group: 'somegroup',
-            mode: '4242'
+            mode: '4242',
           )
         end
 
@@ -90,7 +90,7 @@ describe 'postfixadmin::queries::dovecot' do
             dbname: 'mydb',
             dbuser: 'myuser',
             dbpass: 'secret-password',
-            host: 'myhost'
+            host: 'myhost',
           )
         end
 

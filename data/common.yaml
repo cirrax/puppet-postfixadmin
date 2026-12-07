@@ -1,2 +1,10 @@
---- {}
+---
 # postfixadmin module: common.yaml
+
+# some different merge behaviours
+lookup_options:
+  postfixadmin::config::configs:
+    merge: 'hash'
+
+# the default path for the db config
+postfixadmin::db::dbconfig_inc: '/etc/postfixadmin/dbconfig.inc.php'

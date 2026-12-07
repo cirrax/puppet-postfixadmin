@@ -5,7 +5,7 @@ require 'spec_helper'
 describe 'postfixadmin::domain' do
   let :default_params do
     {
-      cli_parameters: {}
+      cli_parameters: {},
     }
   end
 
@@ -33,7 +33,7 @@ describe 'postfixadmin::domain' do
         let(:title) { 'mytitle.ch' }
         let :params do
           default_params.merge(
-            target_domain: 'mytarget.ch'
+            target_domain: 'mytarget.ch',
           )
         end
 

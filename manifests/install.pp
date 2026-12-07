@@ -7,9 +7,9 @@
 # @param package_ensure
 #  what to ensure for packages
 class postfixadmin::install (
-  String $package_name   = 'postfixadmin',
-  Array  $packages       = [],
-  String $package_ensure = 'installed',
+  String[1]        $package_name   = 'postfixadmin',
+  Array[String[1]] $packages       = [],
+  String[1]        $package_ensure = 'installed',
 ) {
   package { 'postfix-admin':
     ensure => $package_ensure,

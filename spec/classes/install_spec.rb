@@ -6,7 +6,7 @@ describe 'postfixadmin::install' do
   let :default_params do
     {  package_name: 'postfixadmin',
        package_ensure: 'installed',
-       packages: [] }
+       packages: [], }
   end
 
   shared_examples 'postfixadmin::install shared examples' do
@@ -43,7 +43,7 @@ describe 'postfixadmin::install' do
         let :params do
           default_params.merge(
             package_name: 'somepackage',
-            packages: %w[additional packages]
+            packages: %w[additional packages],
           )
         end
 

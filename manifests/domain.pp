@@ -10,7 +10,7 @@
 #  or postfixadmin::cli::create_aliasdomain
 #
 define postfixadmin::domain (
-  String              $domain         = $title,
+  String[1]           $domain         = $title,
   Optional[String[1]] $target_domain  = undef,
   Hash                $cli_parameters = {},
 ) {

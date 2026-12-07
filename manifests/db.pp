@@ -24,39 +24,45 @@
 #  defaults to same as host.
 # @param dbconfig_inc
 #  where to write the db config.
-#  defaults to '/etc/postfixadmin/dbconfig.inc.php'
-#  if you do not want to write, set it to ''
+#  defaults to '/etc/postfixadmin/dbconfig.inc.php' set in hiera.
+#  if you do not want to write, set it to undef (~)
+# @param create_db
+#  set this to false if you do not like to create
+#  the database.
 #
 class postfixadmin::db (
-  String              $dbpass       = 'CHANGEME',
-  String              $dbtype       = 'mysql',
-  String              $dbname       = 'postfixadmin',
-  String              $dbuser       = 'postfixadmin',
-  String              $host         = 'localhost',
-  Optional[String]    $host_config  = undef,
-  Optional[String[1]] $basepath     = undef,
-  String              $dbport       = '3306',
-  String              $dbconfig_inc = '/etc/postfixadmin/dbconfig.inc.php',
+  String[8]                      $dbpass       = 'CHANGEME',
+  String[1]                      $dbtype       = 'mysql',
+  String[1]                      $dbname       = 'postfixadmin',
+  String[1]                      $dbuser       = 'postfixadmin',
+  String[1]                      $host         = 'localhost',
+  Optional[String[1]]            $host_config  = undef,
+  Optional[String[1]]            $basepath     = undef,
+  String[1]                      $dbport       = '3306',
+  Optional[Stdlib::Absolutepath] $dbconfig_inc = undef,
+  Boolean                        $create_db    = true,
 ) {
-  case $dbtype {
-    'mysql': { include postfixadmin::db::mysql }
-    'mysqli': { include postfixadmin::db::mysql }
-    default: { fail("Database '${dbtype}' is not supported") }
+  if $create_db {
+    case $dbtype {
+      'mysql': { include postfixadmin::db::mysql }
+      'mysqli': { include postfixadmin::db::mysql }
+      default: { fail("Database '${dbtype}' is not supported") }
+    }
   }
 
-  if $dbconfig_inc != '' {
+  if $dbconfig_inc {
     file { $dbconfig_inc:
       owner   => 'root',
       group   => 'www-data',
       mode    => '0640',
       content => epp('postfixadmin/dbconfig.inc.epp', {
-          'dbpass'   => $dbpass,
-          'dbtype'   => $dbtype,
-          'dbname'   => $dbname,
-          'dbuser'   => $dbuser,
-          'host'     => pick($host_config, $host),
-          'basepath' => $basepath,
-          'dbport'   => $dbport,
+        'dbpass'   => $dbpass,
+        'dbtype'   => $dbtype,
+        'dbname'   => $dbname,
+        'dbuser'   => $dbuser,
+        'host'     => pick($host_config, $host),
+        'basepath' => $basepath,
+        'dbport'   => $dbport,
       }),
     }
   }

@@ -29,6 +29,10 @@
 
 * [`postfixadmin_generate_pw`](#postfixadmin_generate_pw): computes a random password string
 
+### Data types
+
+* [`Postfixadmin::Configs`](#Postfixadmin--Configs): configs type
+
 ## Classes
 
 ### <a name="postfixadmin"></a>`postfixadmin`
@@ -116,7 +120,7 @@ Default value: `{}`
 
 ##### <a name="-postfixadmin--dovecot_classes"></a>`dovecot_classes`
 
-Data type: `Array`
+Data type: `Array[String[1]]`
 
 Array of classnames that are required for devecot
 query installation (defaults to ['dovecot'])
@@ -125,7 +129,7 @@ Default value: `['dovecot']`
 
 ##### <a name="-postfixadmin--postfix_classes"></a>`postfix_classes`
 
-Data type: `Array`
+Data type: `Array[String[1]]`
 
 Array of classnames that are required for postfix
 query installation (defaults to ['postfix'])
@@ -147,15 +151,15 @@ The following parameters are available in the `postfixadmin::cli::params` class:
 
 ##### <a name="-postfixadmin--cli--params--path"></a>`path`
 
-Data type: `Array`
+Data type: `Array[Stdlib::Absolutepath]`
 
-
+array of search path
 
 Default value: `['/bin','/usr/bin']`
 
 ##### <a name="-postfixadmin--cli--params--cmd"></a>`cmd`
 
-Data type: `String`
+Data type: `String[1]`
 
 the postfixadmin-cli program
 defaults to:
@@ -179,7 +183,7 @@ The following parameters are available in the `postfixadmin::config` class:
 
 ##### <a name="-postfixadmin--config--config_file"></a>`config_file`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 configuration file to use
 
@@ -187,16 +191,17 @@ Default value: `'/etc/postfixadmin/config.local.php'`
 
 ##### <a name="-postfixadmin--config--configs"></a>`configs`
 
-Data type: `Hash`
+Data type: `Postfixadmin::Configs`
 
 Hash of configuration variables to set.
 Defaults to {}
+Remark: hiera hash merged
 
 Default value: `{}`
 
 ##### <a name="-postfixadmin--config--owner"></a>`owner`
 
-Data type: `String`
+Data type: `String[1]`
 
 configfile owner
 
@@ -204,7 +209,7 @@ Default value: `'root'`
 
 ##### <a name="-postfixadmin--config--group"></a>`group`
 
-Data type: `String`
+Data type: `String[1]`
 
 configfile group
 
@@ -212,7 +217,7 @@ Default value: `'www-data'`
 
 ##### <a name="-postfixadmin--config--mode"></a>`mode`
 
-Data type: `String`
+Data type: `String[1]`
 
 configfile mode
 
@@ -235,10 +240,11 @@ The following parameters are available in the `postfixadmin::db` class:
 * [`host`](#-postfixadmin--db--host)
 * [`host_config`](#-postfixadmin--db--host_config)
 * [`dbconfig_inc`](#-postfixadmin--db--dbconfig_inc)
+* [`create_db`](#-postfixadmin--db--create_db)
 
 ##### <a name="-postfixadmin--db--dbpass"></a>`dbpass`
 
-Data type: `String`
+Data type: `String[8]`
 
 password to connect to the database.
 
@@ -246,7 +252,7 @@ Default value: `'CHANGEME'`
 
 ##### <a name="-postfixadmin--db--dbtype"></a>`dbtype`
 
-Data type: `String`
+Data type: `String[1]`
 
 database type to use currently mysql or mysqli
 is supported.
@@ -255,7 +261,7 @@ Default value: `'mysql'`
 
 ##### <a name="-postfixadmin--db--dbname"></a>`dbname`
 
-Data type: `String`
+Data type: `String[1]`
 
 name of the database
 defaults to: 'postfixadmin'
@@ -264,7 +270,7 @@ Default value: `'postfixadmin'`
 
 ##### <a name="-postfixadmin--db--dbuser"></a>`dbuser`
 
-Data type: `String`
+Data type: `String[1]`
 
 username to connect to the database.
 defaults to: 'postfixadmin'
@@ -281,7 +287,7 @@ Default value: `undef`
 
 ##### <a name="-postfixadmin--db--dbport"></a>`dbport`
 
-Data type: `String`
+Data type: `String[1]`
 
 port to connect to db defaults to '3306' (mysql)
 
@@ -289,7 +295,7 @@ Default value: `'3306'`
 
 ##### <a name="-postfixadmin--db--host"></a>`host`
 
-Data type: `String`
+Data type: `String[1]`
 
 host that is allowed to connect for database creation
 defaults to 'localhost'
@@ -298,7 +304,7 @@ Default value: `'localhost'`
 
 ##### <a name="-postfixadmin--db--host_config"></a>`host_config`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 host that is used to connect to database
 defaults to same as host.
@@ -307,13 +313,22 @@ Default value: `undef`
 
 ##### <a name="-postfixadmin--db--dbconfig_inc"></a>`dbconfig_inc`
 
-Data type: `String`
+Data type: `Optional[Stdlib::Absolutepath]`
 
 where to write the db config.
-defaults to '/etc/postfixadmin/dbconfig.inc.php'
-if you do not want to write, set it to ''
+defaults to '/etc/postfixadmin/dbconfig.inc.php' set in hiera.
+if you do not want to write, set it to undef (~)
 
-Default value: `'/etc/postfixadmin/dbconfig.inc.php'`
+Default value: `undef`
+
+##### <a name="-postfixadmin--db--create_db"></a>`create_db`
+
+Data type: `Boolean`
+
+set this to false if you do not like to create
+the database.
+
+Default value: `true`
 
 ### <a name="postfixadmin--db--mysql"></a>`postfixadmin::db::mysql`
 
@@ -333,7 +348,7 @@ The following parameters are available in the `postfixadmin::db::mysql` class:
 
 ##### <a name="-postfixadmin--db--mysql--dbname"></a>`dbname`
 
-Data type: `String`
+Data type: `String[1]`
 
 name of the database
 
@@ -341,7 +356,7 @@ Default value: `$postfixadmin::db::dbname`
 
 ##### <a name="-postfixadmin--db--mysql--dbuser"></a>`dbuser`
 
-Data type: `String`
+Data type: `String[1]`
 
 username to access the database
 
@@ -349,7 +364,7 @@ Default value: `$postfixadmin::db::dbuser`
 
 ##### <a name="-postfixadmin--db--mysql--dbpass"></a>`dbpass`
 
-Data type: `String`
+Data type: `String[1]`
 
 password for the database
 
@@ -357,7 +372,7 @@ Default value: `$postfixadmin::db::dbpass`
 
 ##### <a name="-postfixadmin--db--mysql--host"></a>`host`
 
-Data type: `String`
+Data type: `String[1]`
 
 hostname
 
@@ -394,7 +409,7 @@ The following parameters are available in the `postfixadmin::fix_debian_bug` cla
 
 ##### <a name="-postfixadmin--fix_debian_bug--docroot"></a>`docroot`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 the document root
 
@@ -414,7 +429,7 @@ The following parameters are available in the `postfixadmin::install` class:
 
 ##### <a name="-postfixadmin--install--package_name"></a>`package_name`
 
-Data type: `String`
+Data type: `String[1]`
 
 name of the package to install
 
@@ -422,7 +437,7 @@ Default value: `'postfixadmin'`
 
 ##### <a name="-postfixadmin--install--packages"></a>`packages`
 
-Data type: `Array`
+Data type: `Array[String[1]]`
 
 additional packages to install
 
@@ -430,7 +445,7 @@ Default value: `[]`
 
 ##### <a name="-postfixadmin--install--package_ensure"></a>`package_ensure`
 
-Data type: `String`
+Data type: `String[1]`
 
 what to ensure for packages
 
@@ -463,7 +478,7 @@ The following parameters are available in the `postfixadmin::queries::dovecot` c
 
 ##### <a name="-postfixadmin--queries--dovecot--dbpass"></a>`dbpass`
 
-Data type: `String`
+Data type: `String[8]`
 
 password to connect to the database.
 
@@ -471,7 +486,7 @@ Default value: `'CHANGEME'`
 
 ##### <a name="-postfixadmin--queries--dovecot--dbuser"></a>`dbuser`
 
-Data type: `String`
+Data type: `String[1]`
 
 username to connect to the database.
 defaults to: 'postfixadmin'
@@ -480,7 +495,7 @@ Default value: `'postfixadmin'`
 
 ##### <a name="-postfixadmin--queries--dovecot--dbname"></a>`dbname`
 
-Data type: `String`
+Data type: `String[1]`
 
 name of the database
 defaults to: 'postfixadmin'
@@ -489,7 +504,7 @@ Default value: `'postfixadmin'`
 
 ##### <a name="-postfixadmin--queries--dovecot--host"></a>`host`
 
-Data type: `String`
+Data type: `String[1]`
 
 host to connect to.
 defaults to localhost
@@ -498,7 +513,7 @@ Default value: `'localhost'`
 
 ##### <a name="-postfixadmin--queries--dovecot--mysql_flags"></a>`mysql_flags`
 
-Data type: `Array`
+Data type: `Array[String[1]]`
 
 Array of additional flags for connecting to mysql
 eg. ssl settings. defaults to []
@@ -507,7 +522,7 @@ Default value: `[]`
 
 ##### <a name="-postfixadmin--queries--dovecot--dir"></a>`dir`
 
-Data type: `String`
+Data type: `String[1]`
 
 directory to place the map
 
@@ -515,7 +530,7 @@ Default value: `'/etc/dovecot/postfixadmin'`
 
 ##### <a name="-postfixadmin--queries--dovecot--owner"></a>`owner`
 
-Data type: `String`
+Data type: `String[1]`
 
 owner of the map files
 
@@ -523,7 +538,7 @@ Default value: `'root'`
 
 ##### <a name="-postfixadmin--queries--dovecot--group"></a>`group`
 
-Data type: `String`
+Data type: `String[1]`
 
 group of the map files
 
@@ -531,7 +546,7 @@ Default value: `'root'`
 
 ##### <a name="-postfixadmin--queries--dovecot--mode"></a>`mode`
 
-Data type: `String`
+Data type: `String[1]`
 
 mode of the map files
 
@@ -539,7 +554,7 @@ Default value: `'0640'`
 
 ##### <a name="-postfixadmin--queries--dovecot--default_password_scheme"></a>`default_password_scheme`
 
-Data type: `String`
+Data type: `String[1]`
 
 change to match your Postfixadmin setting.
 depends on your $CONF['encrypt'] setting
@@ -605,7 +620,7 @@ The following parameters are available in the `postfixadmin::queries::postfix` c
 
 ##### <a name="-postfixadmin--queries--postfix--dbpass"></a>`dbpass`
 
-Data type: `String`
+Data type: `String[8]`
 
 password to connect to the database.
 
@@ -613,7 +628,7 @@ Default value: `'CHANGEME'`
 
 ##### <a name="-postfixadmin--queries--postfix--dbuser"></a>`dbuser`
 
-Data type: `String`
+Data type: `String[1]`
 
 username to connect to the database.
 defaults to: 'postfixadmin'
@@ -622,7 +637,7 @@ Default value: `'postfixadmin'`
 
 ##### <a name="-postfixadmin--queries--postfix--dbname"></a>`dbname`
 
-Data type: `String`
+Data type: `String[1]`
 
 name of the database
 defaults to: 'postfixadmin'
@@ -631,7 +646,7 @@ Default value: `'postfixadmin'`
 
 ##### <a name="-postfixadmin--queries--postfix--hosts"></a>`hosts`
 
-Data type: `Array`
+Data type: `Array[String[1]]`
 
 Array of hosts to connect to.
 defaults to ['localhost']
@@ -640,7 +655,7 @@ Default value: `['localhost']`
 
 ##### <a name="-postfixadmin--queries--postfix--dir"></a>`dir`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 directory to place the map
 
@@ -648,7 +663,7 @@ Default value: `'/etc/postfix/postfixadmin'`
 
 ##### <a name="-postfixadmin--queries--postfix--owner"></a>`owner`
 
-Data type: `String`
+Data type: `String[1]`
 
 owner of the map files
 
@@ -656,7 +671,7 @@ Default value: `'root'`
 
 ##### <a name="-postfixadmin--queries--postfix--group"></a>`group`
 
-Data type: `String`
+Data type: `String[1]`
 
 group of the map files
 
@@ -664,7 +679,7 @@ Default value: `'postfix'`
 
 ##### <a name="-postfixadmin--queries--postfix--mode"></a>`mode`
 
-Data type: `String`
+Data type: `String[1]`
 
 mode of the map files
 
@@ -706,7 +721,7 @@ The following parameters are available in the `postfixadmin::vhost` class:
 
 ##### <a name="-postfixadmin--vhost--vhosttype"></a>`vhosttype`
 
-Data type: `String`
+Data type: `Enum['apache']`
 
 type of vhost to run. currently only apache supported (default)
 
@@ -714,7 +729,7 @@ Default value: `'apache'`
 
 ##### <a name="-postfixadmin--vhost--servername"></a>`servername`
 
-Data type: `String`
+Data type: `String[1]`
 
 Servername (defaults to $::fqdn)
 
@@ -722,7 +737,7 @@ Default value: `$facts['networking']['fqdn']`
 
 ##### <a name="-postfixadmin--vhost--serveraliases"></a>`serveraliases`
 
-Data type: `Array`
+Data type: `Array[String[1]]`
 
 Array of Serveraliasess to listen to (default [])
 
@@ -730,7 +745,7 @@ Default value: `[]`
 
 ##### <a name="-postfixadmin--vhost--docroot"></a>`docroot`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 Document root
 
@@ -832,7 +847,7 @@ The following parameters are available in the `postfixadmin::vhost::apache` clas
 
 ##### <a name="-postfixadmin--vhost--apache--servername"></a>`servername`
 
-Data type: `String`
+Data type: `String[1]`
 
 
 
@@ -840,7 +855,7 @@ Default value: `$postfixadmin::vhost::servername`
 
 ##### <a name="-postfixadmin--vhost--apache--serveraliases"></a>`serveraliases`
 
-Data type: `Array`
+Data type: `Array[String[1]]`
 
 
 
@@ -848,7 +863,7 @@ Default value: `$postfixadmin::vhost::serveraliases`
 
 ##### <a name="-postfixadmin--vhost--apache--docroot"></a>`docroot`
 
-Data type: `String`
+Data type: `Stdlib::Absolutepath`
 
 
 
@@ -928,7 +943,7 @@ The following parameters are available in the `postfixadmin::cli::create_admin` 
 
 ##### <a name="-postfixadmin--cli--create_admin--admin"></a>`admin`
 
-Data type: `String`
+Data type: `String[1]`
 
 the name of the admin account (needs to be an Email)
 Defaults to $title
@@ -975,13 +990,13 @@ The following parameters are available in the `postfixadmin::cli::create_aliasdo
 
 ##### <a name="-postfixadmin--cli--create_aliasdomain--target_domain"></a>`target_domain`
 
-Data type: `String`
+Data type: `String[1]`
 
 the domain it points to
 
 ##### <a name="-postfixadmin--cli--create_aliasdomain--domain"></a>`domain`
 
-Data type: `String`
+Data type: `String[1]`
 
 the domain to ensure (defaults to $title)
 
@@ -1017,7 +1032,7 @@ The following parameters are available in the `postfixadmin::cli::create_domain`
 
 ##### <a name="-postfixadmin--cli--create_domain--domain"></a>`domain`
 
-Data type: `String`
+Data type: `String[1]`
 
 The domain defaults to $title
 
@@ -1025,7 +1040,7 @@ Default value: `$title`
 
 ##### <a name="-postfixadmin--cli--create_domain--description"></a>`description`
 
-Data type: `String`
+Data type: `String[1]`
 
 a description defaults to $title
 
@@ -1089,7 +1104,7 @@ The following parameters are available in the `postfixadmin::domain` defined typ
 
 ##### <a name="-postfixadmin--domain--domain"></a>`domain`
 
-Data type: `String`
+Data type: `String[1]`
 
 The domain name defaults to $title
 
@@ -1126,3 +1141,19 @@ computes a random password string
 
 Returns: `String` a random password
 
+## Data types
+
+### <a name="Postfixadmin--Configs"></a>`Postfixadmin::Configs`
+
+configs type
+
+Alias of
+
+```puppet
+Hash[String[1], Variant[String,
+    Integer,
+    Array[String[1]],
+    Hash,
+    Undef,
+  Boolean]]
+```

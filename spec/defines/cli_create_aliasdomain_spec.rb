@@ -5,7 +5,7 @@ require 'spec_helper'
 describe 'postfixadmin::cli::create_aliasdomain' do
   let :default_params do
     { domain: 'mytitle.ch',
-      create_domain: true }
+      create_domain: true, }
   end
 
   shared_examples 'postfixadmin::cli::create_aliasdomain shared examples' do
@@ -28,7 +28,7 @@ describe 'postfixadmin::cli::create_aliasdomain' do
         let(:title) { 'mytitle.ch' }
         let :params do
           default_params.merge(
-            target_domain: 'mytarget.ch'
+            target_domain: 'mytarget.ch',
           )
         end
 
@@ -52,7 +52,7 @@ describe 'postfixadmin::cli::create_aliasdomain' do
         let :params do
           default_params.merge(
             domain: 'somewhere.ch',
-            target_domain: 'mytarget.ch'
+            target_domain: 'mytarget.ch',
           )
         end
 
@@ -71,7 +71,7 @@ describe 'postfixadmin::cli::create_aliasdomain' do
         let :params do
           default_params.merge(
             target_domain: 'mytarget.ch',
-            create_domain: false
+            create_domain: false,
           )
         end
 

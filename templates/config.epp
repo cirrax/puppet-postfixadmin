@@ -1,4 +1,4 @@
-<%- | Hash $configs
+<%- | Postfixadmin::Configs $configs
 | -%>
 <?php
 # Managed by puppet (module postfixadmin)

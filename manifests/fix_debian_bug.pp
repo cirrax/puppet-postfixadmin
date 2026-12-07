@@ -8,7 +8,7 @@
 #  the document root
 #
 class postfixadmin::fix_debian_bug (
-  String $docroot = '/usr/share/postfixadmin',
+  Stdlib::Absolutepath $docroot = '/usr/share/postfixadmin',
 ) {
   file { "${docroot}/templates_c":
     ensure => 'directory',

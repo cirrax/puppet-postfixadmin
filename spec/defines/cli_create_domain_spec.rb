@@ -28,7 +28,7 @@ describe 'postfixadmin::cli::create_domain' do
         let :params do
           default_params.merge(
             description: title,
-            domain: title
+            domain: title,
           )
         end
 
@@ -52,7 +52,7 @@ describe 'postfixadmin::cli::create_domain' do
         let :params do
           default_params.merge(
             domain: title,
-            default_aliases: false
+            default_aliases: false,
           )
         end
 
@@ -69,7 +69,7 @@ describe 'postfixadmin::cli::create_domain' do
         let :params do
           default_params.merge(
             domain: 'blah.ch',
-            description: 'Beschreibung'
+            description: 'Beschreibung',
           )
         end
 
@@ -91,7 +91,7 @@ describe 'postfixadmin::cli::create_domain' do
             aliases: 11,
             mailboxes: 22,
             quota: 33,
-            maxquota: 44
+            maxquota: 44,
           )
         end
 
