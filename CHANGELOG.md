@@ -1,7 +1,19 @@
 # Changelog cirrax-postfixadmin
 
 
-## Version: 1.5.1 (25 September 2025)
+## Version: 1.6.0 (8 December 2026)
+* Merge pull request #10 from cirrax/dev_cirrax ([046ef5d](https://github.com/cirrax/puppet-postfixadmin/commit/046ef5d35021a509a53d3cba88835c97d833ff71))
+* github actions: do not use voxbox:8 but the latest ([b658872](https://github.com/cirrax/puppet-postfixadmin/commit/b6588721521428f565ea37a58a2a82508c668825))
+* use better (narrowed) types for parameters ([f06bfe5](https://github.com/cirrax/puppet-postfixadmin/commit/f06bfe584685d348c89d4a08301fc902989ded4f))
+* rubocop autofix ([686c463](https://github.com/cirrax/puppet-postfixadmin/commit/686c46327659a5e5ea05d77ac84a7279d8c6f8f8))
+* make db config file path a better type ([4b58fee](https://github.com/cirrax/puppet-postfixadmin/commit/4b58fee27f3451ff05a84f530248972c9461346c))
+* add parameter to not create the database (but the config) ([6fc769a](https://github.com/cirrax/puppet-postfixadmin/commit/6fc769a577997f7e0e4c69fa08ca5f2d832a11a5))
+* update metadata.json ([45a1d17](https://github.com/cirrax/puppet-postfixadmin/commit/45a1d170a52a4c414ab0f8cfc22af7c87536972d))
+* use hash merge for configs ([d6d3ba2](https://github.com/cirrax/puppet-postfixadmin/commit/d6d3ba23f19c79ba6a52e27240035e6305fe1791))
+* rebuild REFERENCE, fix lints ([3ab9ec5](https://github.com/cirrax/puppet-postfixadmin/commit/3ab9ec51208650df17c40b220f2853737a019a16))
+
+## Version: v1.5.1 (25 September 2025)
+* Release v1.5.1 ([7dba5cd](https://github.com/cirrax/puppet-postfixadmin/commit/7dba5cdd6d5b9aa9adb9ab3813a6e2e0722d5900))
 * update metadata, rebuild REFERENCE ([822f111](https://github.com/cirrax/puppet-postfixadmin/commit/822f11142e172505fe0a96e802ba2e44972279ad))
 * fixes (lint/rubocop) ([b61fc55](https://github.com/cirrax/puppet-postfixadmin/commit/b61fc555f9dfac3a5ded99228fe965abcaff7eea))
 * remove pdk, go towards openvox ([29d3f75](https://github.com/cirrax/puppet-postfixadmin/commit/29d3f75ad4891dbe544882a3932b57a0b211bd67))
